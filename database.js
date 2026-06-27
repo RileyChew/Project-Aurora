@@ -71,6 +71,15 @@ function getSystemConfigSheet() {
 }
 
 /**
+ * Returns SyncHistory sheet.
+ */
+function getSyncHistorySheet() {
+
+  return getDatabase().getSheetByName(CONST.SHEETS.SYNC_HISTORY);
+
+}
+
+/**
  * Reads every row except headers.
  */
 function getSheetData(sheet){
@@ -91,5 +100,49 @@ function getSheetData(sheet){
       sheet.getLastColumn()
     )
     .getValues();
+
+}
+
+/**
+ * Returns a configuration value.
+ */
+function getConfigValue(key) {
+
+  const rows = getSheetData(getSystemConfigSheet());
+
+  for (const row of rows) {
+
+    if (row[0] === key) {
+
+      return row[1];
+
+    }
+
+  }
+
+  return null;
+
+}
+
+/**
+ * Updates a configuration value.
+ */
+function setConfigValue(key, value) {
+
+  const sheet = getSystemConfigSheet();
+
+  const rows = getSheetData(sheet);
+
+  for (let i = 0; i < rows.length; i++) {
+
+    if (rows[i][0] === key) {
+
+      sheet.getRange(i + 2, 2).setValue(value);
+
+      return;
+
+    }
+
+  }
 
 }

@@ -2,7 +2,7 @@
  * ==========================================================
  * Project Aurora
  * Revival Passport
- * Version : 0.1.0
+ * Version : 0.2.0
  * Module  : Helpers
  * ==========================================================
  */
@@ -78,5 +78,59 @@ function timestamp(){
     Session.getScriptTimeZone(),
     "yyyy-MM-dd HH:mm:ss"
   );
+
+}
+
+/**
+ * Pads a number with leading zeros.
+ */
+function padNumber(number, length) {
+
+  return String(number).padStart(length, "0");
+
+}
+
+/**
+ * Generates the next Client ID.
+ */
+function generateClientID() {
+
+  const prefix = getConfigValue("ClientPrefix");
+
+  const nextId = Number(getConfigValue("NextClientID"));
+
+  const clientId = prefix + padNumber(nextId, 6);
+
+  setConfigValue("NextClientID", nextId + 1);
+
+  return clientId;
+
+}
+
+/**
+ * Generates the next Journey ID.
+ */
+function generateJourneyID() {
+
+  const prefix = getConfigValue("JourneyPrefix");
+
+  const nextId = Number(getConfigValue("NextJourneyID"));
+
+  const journeyId = prefix + padNumber(nextId, 6);
+
+  setConfigValue("NextJourneyID", nextId + 1);
+
+  return journeyId;
+
+}
+
+/**
+ * Returns true if value is blank.
+ */
+function isBlank(value) {
+
+  return value === null ||
+         value === undefined ||
+         value === "";
 
 }

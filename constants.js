@@ -38,7 +38,9 @@ const CONST = {
     OTP: "OTP",
     FIELD_MAPPING: "FieldMapping",
     ACTIVITY_LOG: "ActivityLog",
-    SYSTEM_CONFIG: "SystemConfig"
+    SYSTEM_CONFIG: "SystemConfig",
+    SYNC_HISTORY: "SyncHistory"
+
   },
 
   COLORS: {
